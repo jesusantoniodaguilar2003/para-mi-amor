@@ -256,5 +256,8 @@
     requestAnimationFrame(draw);
   }
 
+  /* SKY_LITE: en celular dibuja a ~30fps */
+  if (document.documentElement.classList.contains('lite-fx')) { const d0 = draw; let skip = false;
+    draw = function () { skip = !skip; if (skip) { requestAnimationFrame(draw); return; } d0(); }; }
   draw();
 })();

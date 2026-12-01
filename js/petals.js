@@ -74,7 +74,7 @@
   }
 
   /* ── Lote inicial: 32 pétalos ya cayendo al cargar la página ── */
-  const INITIAL_COUNT = 32;
+  const INITIAL_COUNT = document.documentElement.classList.contains('lite-fx') ? 12 : 32;
   for (let i = 0; i < INITIAL_COUNT; i++) {
     createPetal(true);
   }

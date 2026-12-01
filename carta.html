@@ -502,6 +502,10 @@ body.lite-mode #music-btn{background:rgba(253,248,242,.75);border-color:rgba(107
 .lite-fx .fl-lantern{box-shadow:0 0 12px rgba(252,211,77,.6)}
 .lite-fx .photo-frame{box-shadow:0 0 0 1px rgba(221,185,106,.9),0 10px 30px rgba(0,0,0,.5)}
 </style>
+<style id="lite-css">
+/* Modo ligero: sin filtros ni capas pesadas en celular */
+.lite-fx *,.lite-fx *::before,.lite-fx *::after{filter:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;will-change:auto !important}
+</style>
 </head>
 <body>
 
