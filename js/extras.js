@@ -4,6 +4,7 @@
 ══════════════════════════════════════════════════════════ */
 (function () {
   const rnd = (a, b) => a + Math.random() * (b - a);
+  const LITE = document.documentElement.classList.contains('lite-fx');
 
   /* ── Capa de efectos encima de todo (pétalos del final) ── */
   const fx = document.createElement('div');
@@ -33,7 +34,7 @@
       const w = rnd(16, 46);
       l.style.setProperty('--w', w + 'px');
       l.style.left = (fromX != null ? fromX + rnd(-8, 8) : rnd(2, 96)) + '%';
-      l.style.filter = 'blur(' + (w < 24 ? 1.5 : 0) + 'px)';
+      if (!LITE) l.style.filter = 'blur(' + (w < 24 ? 1.5 : 0) + 'px)';
       host.appendChild(l);
       const dur = rnd(8, 14);
       gsap.fromTo(l,
@@ -113,8 +114,8 @@
     gsap.set(rings, { scale: 0 });
     gsap.set(heart, { scale: 0 });
 
-    launchLanterns(window.innerWidth < 640 ? 18 : 34);
-    petalStorm(window.innerWidth < 640 ? 40 : 70);
+    launchLanterns(LITE ? 14 : 34);
+    petalStorm(LITE ? 28 : 70);
 
     if (frame && !frame.classList.contains('no-img')) {
       tl.to(frame, { opacity: 1, y: 0, scale: 1, rotation: -1.5, duration: 1.2, ease: 'power3.out' }, .3);
@@ -138,7 +139,7 @@
   if (heartBtn) heartBtn.addEventListener('click', () => {
     taps++;
     const r = heartBtn.getBoundingClientRect();
-    petalBurst(r.left + r.width / 2, r.top + r.height / 2, window.innerWidth < 640 ? 45 : 80);
+    petalBurst(r.left + r.width / 2, r.top + r.height / 2, LITE ? 30 : 80);
     launchLanterns(8, (r.left + r.width / 2) / window.innerWidth * 100);
     const heart = heartBtn.querySelector('.final-heart');
     gsap.fromTo(heartBtn, { scale: .85 }, { scale: 1, duration: .8, ease: 'elastic.out(1.3,.4)' });

@@ -2,6 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script>
+/* Modo ligero en celular/tablet: evita que iPhone cierre la página por falta de memoria */
+(function(){var t=('ontouchstart' in window)||navigator.maxTouchPoints>0||Math.min(screen.width,screen.height)<820;
+if(t)document.documentElement.classList.add('lite-fx');})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Para Diane</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -485,6 +491,16 @@ body.lite-mode #music-btn{background:rgba(253,248,242,.75);border-color:rgba(107
 @media(prefers-reduced-motion:reduce){
   .shoot,.orb,.cdot,.cpetal,.lantern,.fheart,.petal,#music-btn span{animation:none !important}
 }
+
+/* ── Modo ligero (celular) ── */
+.fs:not(.active) .sec-deco{display:none}
+.lite-fx .hero-D,.lite-fx .orb,.lite-fx .lantern,.lite-fx .fl-lantern,.lite-fx .hero-name{filter:none !important}
+.lite-fx .orb{opacity:.35;animation:none}
+.lite-fx .hero-D{font-size:clamp(14rem,60vw,22rem);opacity:.6}
+.lite-fx .nbtn,.lite-fx #music-btn{backdrop-filter:none;-webkit-backdrop-filter:none}
+.lite-fx .lantern{box-shadow:0 0 12px rgba(253,224,71,.4)}
+.lite-fx .fl-lantern{box-shadow:0 0 12px rgba(252,211,77,.6)}
+.lite-fx .photo-frame{box-shadow:0 0 0 1px rgba(221,185,106,.9),0 10px 30px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -713,6 +729,16 @@ body.lite-mode #music-btn{background:rgba(253,248,242,.75);border-color:rgba(107
 
 <!-- ══ SCRIPTS ══ -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script>/* STRIP-FILTER: en modo ligero GSAP no anima filtros blur */
+if(document.documentElement.classList.contains('lite-fx')&&window.gsap){
+ var st=function(o){if(o&&typeof o==='object'){delete o.filter;}return o;};
+ ['to','from','set'].forEach(function(m){var f=gsap[m].bind(gsap);gsap[m]=function(t,v){return f(t,st(v));};});
+ var ft=gsap.fromTo.bind(gsap);gsap.fromTo=function(t,a,b){return ft(t,st(a),st(b));};
+ var P=gsap.core.Timeline.prototype;
+ ['to','from','set'].forEach(function(m){var f=P[m];P[m]=function(t,v,p){return f.call(this,t,st(v),p);};});
+ var pf=P.fromTo;P.fromTo=function(t,a,b,p){return pf.call(this,t,st(a),st(b),p);};
+}
+</script>
 <script src="js/sky.js"></script>
 <script src="js/petals.js"></script>
 <script src="js/carta.js"></script>

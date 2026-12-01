@@ -30,7 +30,7 @@
   canvas.style.cssText = 'position:fixed;inset:0;z-index:0;pointer-events:none;';
 
   /* ── Estrellas ── */
-  const STAR_COUNT = 260;
+  const STAR_COUNT = document.documentElement.classList.contains('lite-fx') ? 110 : 260;
   const stars = Array.from({ length: STAR_COUNT }, () => ({
     x: Math.random(), y: Math.random(),
     r: Math.random() * 1.6 + 0.3,
@@ -41,7 +41,7 @@
   }));
 
   /* ── Luciérnagas / Orbs flotantes ── */
-  const FIREFLY_COUNT = 28;
+  const FIREFLY_COUNT = document.documentElement.classList.contains('lite-fx') ? 12 : 28;
   const fireflies = Array.from({ length: FIREFLY_COUNT }, () => ({
     x: Math.random(),
     y: 0.2 + Math.random() * 0.75,
@@ -55,7 +55,7 @@
   }));
 
   /* ── Partículas de polvo mágico cerca del cursor ── */
-  const DUST_COUNT = 18;
+  const DUST_COUNT = document.documentElement.classList.contains('lite-fx') ? 6 : 18;
   const dust = Array.from({ length: DUST_COUNT }, () => ({
     ox: (Math.random() - 0.5) * 0.25,   // offset desde el mouse
     oy: (Math.random() - 0.5) * 0.25,

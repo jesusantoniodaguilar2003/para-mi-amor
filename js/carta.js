@@ -511,7 +511,7 @@ window.initPetals = function() {
     'rgba(251,113,133,',
     'rgba(253,164,175,',
   ];
-  for (let k = 0; k < 28; k++) {
+  for (let k = 0; k < (document.documentElement.classList.contains('lite-fx') ? 12 : 28); k++) {
     const p = document.createElement('div');
     p.className = 'petal';
     const sz = 8 + Math.random() * 14;
